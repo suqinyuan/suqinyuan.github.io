@@ -83,7 +83,7 @@ sections:
         venues:
           - label: IEEE Transactions on Pattern Analysis and Machine Intelligence
             url: https://www.computer.org/csdl/journal/tp
-            year: 2026
+            year: 
           - label: ICLR
             prefix: also at
             url: https://iclr.cc/Conferences/2025
@@ -104,7 +104,7 @@ sections:
         venues:
           - label: IEEE Transactions on Pattern Analysis and Machine Intelligence
             url: https://www.computer.org/csdl/journal/tp
-            year: 2026
+            year: 
           - label: ICLR
             prefix: also at
             url: https://iclr.cc/Conferences/2024
