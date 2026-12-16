@@ -24,7 +24,7 @@ sections:
         alt: Figure 3. GPT-2 validation loss during training with random versus predictable replacements under clean, standard, target-only and context-only conditions.
         summary: Making a corrupted token easier to predict makes it less harmful as a training target but more harmful as context for the next tokens.
         venues:
-          - label: "arXiv:2609.33405"
+          - label: "arXiv"
             year: 2026
             links:
               - label: Paper
@@ -37,7 +37,7 @@ sections:
         alt: Comparison of human response frequencies with the frequencies obtained after weighting responses by preference.
         summary: Optimizing for what people prefer can systematically make model responses less human-like.
         venues:
-          - label: "arXiv:2609.23640"
+          - label: "arXiv"
             year: 2026
             links:
               - label: Paper
@@ -49,7 +49,7 @@ sections:
         alt: Training updates allocated to different problems alongside the model’s Pass@256 score.
         summary: Much of the diversity collapse observed in RLVR can be explained by overtraining.
         venues:
-          - label: "arXiv:2606.15455"
+          - label: "arXiv"
             year: 2026
             links:
               - label: Paper
