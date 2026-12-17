@@ -37,11 +37,14 @@ sections:
         alt: Comparison of human response frequencies with the frequencies obtained after weighting responses by preference.
         summary: Optimizing for what people prefer can systematically make model responses less human-like.
         venues:
-          - label: "arXiv"
-            year: 2026
+          - label: ICLR
+            url: https://iclr.cc/Conferences/2027
+            year: 2027
             links:
               - label: Paper
-                url: https://arxiv.org/abs/2609.23640
+                url: 
+              - label: Code
+                url: 
 
       - title: Understanding Diversity Collapse in RLVR via the Lens of Overtraining
         other_authors: Jinkun Chen, Jiyang Zheng, Muyang Li, Lei Feng, Dadong Wang, Tao Xiang, Tongliang Liu, Bo An
@@ -49,11 +52,14 @@ sections:
         alt: Training updates allocated to different problems alongside the model’s Pass@256 score.
         summary: Much of the diversity collapse observed in RLVR can be explained by overtraining.
         venues:
-          - label: "arXiv"
-            year: 2026
+          - label: ICLR
+            url: https://iclr.cc/Conferences/2027
+            year: 2027
             links:
               - label: Paper
-                url: https://arxiv.org/pdf/2606.15455
+                url: 
+              - label: Code
+                url: 
 
   - id: publications
     title: Publications
