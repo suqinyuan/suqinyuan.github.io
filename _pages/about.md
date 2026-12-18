@@ -42,7 +42,7 @@ sections:
             year: 2027
             links:
               - label: Paper
-                url: 
+                url: https://arxiv.org/pdf/2609.23640
               - label: Code
                 url: 
 
@@ -57,7 +57,7 @@ sections:
             year: 2027
             links:
               - label: Paper
-                url: 
+                url: https://arxiv.org/pdf/2606.15455
               - label: Code
                 url: 
 
