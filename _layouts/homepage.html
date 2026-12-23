@@ -3,6 +3,7 @@
   <head>
     {% assign homepage_origin = site.url | default: "https://suqinyuan.github.io" %}
     {% assign homepage_url = "/" | relative_url | prepend: homepage_origin %}
+    {% assign portrait_path = '/images/suqin-yuan-sydney.jpg' | relative_url %}
     {% assign bio_description = page.bio | markdownify | strip_html | strip_newlines | strip %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +18,7 @@
     <meta property="og:title" content="{{ site.title | escape }}">
     <meta property="og:description" content="{{ bio_description | escape }}">
     <meta property="og:url" content="{{ homepage_url | escape }}">
-    <meta property="og:image" content="{{ site.author.avatar | relative_url | prepend: homepage_origin | escape }}">
+    <meta property="og:image" content="{{ portrait_path | prepend: homepage_origin | escape }}">
     {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">{% endif %}
     {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification | escape }}">{% endif %}
     {% if site.baidu_site_verification %}<meta name="baidu-site-verification" content="{{ site.baidu_site_verification | escape }}">{% endif %}
@@ -29,11 +30,34 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}?v=f1e14da610a3">
     <style>
-      /* Keep the existing phone header. The desktop introduction has its own copy. */
-      .desktop-intro, .bio-text .affiliation, .contact-block .office {display:none}
+      :root {--link:#006747; --link-hover:#004631}
+      .bio-text .affiliation, .contact-block .office {display:none}
       .contact-block {display:contents}
+      .profile-intro {grid-column:1/-1}
+      @media (max-width:40rem) {
+        .bio {
+          grid-template-columns:min(45%,12rem) minmax(0,1fr);
+          column-gap:clamp(.5rem,2.5vw,.75rem);
+        }
+        .bio-photo img {
+          /* 80% of the 1467px original, centered, at its full height. */
+          height:auto;
+          aspect-ratio:1173.6 / 1009;
+          object-fit:cover;
+          object-position:50% 50%;
+        }
+        .bio h1 {
+          font-size:clamp(1.5rem,7.4vw,2rem);
+          line-height:1.15;
+        }
+        .contact-links {
+          font-size:clamp(.8125rem,3.85vw,1rem);
+          gap:.45rem;
+          padding-top:.55rem;
+        }
+        .profile-intro p {margin:.875rem 0 0}
+      }
       @media not all and (max-width: 40rem) {
-        :root {--link:#006747; --link-hover:#004631}
         .bio {
           display:grid;
           grid-template-columns:minmax(0,1fr) max(42%, 20.1rem);
@@ -72,16 +96,13 @@
           justify-content:flex-start;
           white-space:nowrap;
         }
-        .bio-text > p, .bio-text > #research-questions {display:none}
-        .desktop-intro {
-          display:block;
-          grid-column:1/-1;
+        .profile-intro {
           border-top:1px solid #dedede;
           margin-top:1.65rem;
           padding-top:1.18rem;
         }
-        .desktop-intro p {margin:0}
-        .desktop-intro ol {margin:.27rem 0 .18rem; padding-left:1.55rem}
+        .profile-intro p {margin:0}
+        .profile-intro ol {margin:.27rem 0 .18rem; padding-left:1.55rem}
       }
       #desktop-portrait:not([open]) {display:none}
       #desktop-portrait {padding:0; border:0; background:transparent; overflow:visible}
@@ -96,11 +117,8 @@
     <main class="page">
       <header class="bio" id="about-me">
         <div class="bio-photo">
-          <a class="portrait" href="{{ site.author.avatar | relative_url }}">
-            <picture>
-              <source media="(max-width: 40rem)" srcset="{{ '/images/suqin-yuan.jpg' | relative_url }}" width="2149" height="2008">
-              <img src="{{ '/images/suqin-yuan-sydney.jpg' | relative_url }}" alt="Portrait of {{ site.author.name | escape }}" width="1467" height="1009">
-            </picture>
+          <a class="portrait" href="{{ portrait_path }}">
+            <img src="{{ portrait_path }}" alt="Portrait of {{ site.author.name | escape }}" width="1467" height="1009">
           </a>
         </div>
         <div class="bio-text">
@@ -110,15 +128,6 @@
             <a href="https://www.sydney.edu.au/engineering/schools/school-of-computer-science.html">School of Computer Science</a><br>
             <a href="https://www.sydney.edu.au">The University of Sydney</a>
           </div>
-          {% assign bio = page.bio | strip %}
-          {{ bio | markdownify }}
-          {% if page.research_questions %}
-          <ol id="research-questions" aria-label="Research interests">
-            {% for question in page.research_questions %}
-            <li>{{ question | escape }}</li>
-            {% endfor %}
-          </ol>
-          {% endif %}
           {% assign email = site.author.email | default: site.author.bio %}
           <div class="contact-block">
             <div class="office">Office: Room 328, Building J12</div>
@@ -128,13 +137,16 @@
               <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
             </nav>
           </div>
-          <div class="desktop-intro">
-            <p>I’m a postdoc at the <a href="https://www.sydney.edu.au">University of Sydney</a>, where I also did my PhD with <a href="https://tongliang-liu.github.io">Tongliang Liu</a>. I’ve been named an Outstanding Reviewer across ICLR, ICML, NeurIPS, and CVPR. Broadly, I study overfitting in machine learning. Right now, I work on advancing and controlling AI that surpasses human intelligence:</p>
-            <ol aria-label="Research interests">
-              <li>AI that acts as an independent person</li>
-              <li>When high-quality data runs out</li>
-              <li>How a strong model can teach a weaker one—including us</li>
+          <div class="profile-intro">
+            {% assign bio = page.bio | strip %}
+            {{ bio | markdownify }}
+            {% if page.research_questions %}
+            <ol id="research-questions" aria-label="Research interests">
+              {% for question in page.research_questions %}
+              <li>{{ question | escape }}</li>
+              {% endfor %}
             </ol>
+            {% endif %}
           </div>
         </div>
       </header>
@@ -202,11 +214,7 @@
         const photo = portrait.querySelector('img');
         const dialog = document.getElementById('desktop-portrait');
         const phone = window.matchMedia('(max-width: 40rem)');
-        const mobileHref = portrait.href;
-        const updateLink = () => { portrait.href = phone.matches ? mobileHref : photo.src; };
-        updateLink();
         phone.addEventListener('change', () => {
-          updateLink();
           if (phone.matches && dialog.open) dialog.close();
         });
         portrait.addEventListener('click', event => {
