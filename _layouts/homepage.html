@@ -28,21 +28,88 @@
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}?v=f1e14da610a3">
+    <style>
+      /* Keep the existing phone header. The desktop introduction has its own copy. */
+      .desktop-intro, .bio-text .affiliation, .contact-block .office {display:none}
+      .contact-block {display:contents}
+      @media not all and (max-width: 40rem) {
+        :root {--link:#006747; --link-hover:#004631}
+        .bio {
+          display:grid;
+          grid-template-columns:minmax(0,1fr) max(42%, 20.1rem);
+          grid-template-rows:auto auto auto;
+          align-items:center;
+          column-gap:clamp(1.25rem, 20vw - 6.375rem, 8%);
+          padding:2rem 1rem 0;
+        }
+        .bio-photo {grid-area:1/1/4/2; width:100%; padding:0}
+        .bio-text {display:contents}
+        .bio-text h1 {
+          grid-area:1/2;
+          font-size:clamp(2rem, 4.7vw, 2.45rem);
+          text-align:left;
+          padding:0;
+          line-height:1.15;
+        }
+        .bio-text .affiliation {
+          grid-area:2/2;
+          display:block;
+          font-size:clamp(1rem,2.1vw,1.125rem);
+          line-height:1.32;
+        }
+        .contact-block {
+          grid-area:3/2;
+          display:grid;
+          row-gap:.125rem;
+          margin-top:1rem;
+          font-size:1rem;
+          font-weight:400;
+          line-height:1.4;
+          text-align:left;
+        }
+        .contact-block .office {display:block}
+        .contact-block .contact-links {
+          justify-content:flex-start;
+          white-space:nowrap;
+        }
+        .bio-text > p, .bio-text > #research-questions {display:none}
+        .desktop-intro {
+          display:block;
+          grid-column:1/-1;
+          border-top:1px solid #dedede;
+          margin-top:1.65rem;
+          padding-top:1.18rem;
+        }
+        .desktop-intro p {margin:0}
+        .desktop-intro ol {margin:.27rem 0 .18rem; padding-left:1.55rem}
+      }
+      #desktop-portrait:not([open]) {display:none}
+      #desktop-portrait {padding:0; border:0; background:transparent; overflow:visible}
+      #desktop-portrait::backdrop {background:rgb(10 17 22 / .79)}
+      #desktop-portrait img {display:block;max-width:90vw; max-height:86vh; width:auto; height:auto}
+      #desktop-portrait button {position:absolute;top:.5rem;right:.5rem;cursor:pointer;border:0;border-radius:50%;color:white;background:#0009;width:2.1rem;height:2.1rem;font:1.6rem/1 system-ui}
+      @media not all and (max-width: 40rem) { .bio-photo .portrait {cursor:zoom-in} }
+    </style>
     {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
   </head>
   <body>
     <main class="page">
       <header class="bio" id="about-me">
         <div class="bio-photo">
-          <a href="{{ site.author.avatar | relative_url }}">
+          <a class="portrait" href="{{ site.author.avatar | relative_url }}">
             <picture>
               <source media="(max-width: 40rem)" srcset="{{ '/images/suqin-yuan.jpg' | relative_url }}" width="2149" height="2008">
-              <img src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name | escape }}" width="{{ site.author.avatar_width }}" height="{{ site.author.avatar_height }}">
+              <img src="{{ '/images/suqin-yuan-sydney.jpg' | relative_url }}" alt="Portrait of {{ site.author.name | escape }}" width="1467" height="1009">
             </picture>
           </a>
         </div>
         <div class="bio-text">
           <h1>{{ site.author.name | escape }}</h1>
+          <div class="affiliation">
+            Postdoctoral Research Associate<br>
+            <a href="https://www.sydney.edu.au/engineering/schools/school-of-computer-science.html">School of Computer Science</a><br>
+            <a href="https://www.sydney.edu.au">The University of Sydney</a>
+          </div>
           {% assign bio = page.bio | strip %}
           {{ bio | markdownify }}
           {% if page.research_questions %}
@@ -53,11 +120,22 @@
           </ol>
           {% endif %}
           {% assign email = site.author.email | default: site.author.bio %}
-          <nav class="contact-links" aria-label="Contact and profiles">
-            <a href="mailto:{{ email | escape }}">{{ email | escape }}</a>
-            <span aria-hidden="true">/</span>
-            <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
-          </nav>
+          <div class="contact-block">
+            <div class="office">Office: Room 328, Building J12</div>
+            <nav class="contact-links" aria-label="Contact and profiles">
+              <a href="mailto:{{ email | escape }}">{{ email | escape }}</a>
+              <span aria-hidden="true">/</span>
+              <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+            </nav>
+          </div>
+          <div class="desktop-intro">
+            <p>I’m a postdoc at the <a href="https://www.sydney.edu.au">University of Sydney</a>, where I also did my PhD with <a href="https://tongliang-liu.github.io">Tongliang Liu</a>. I’ve been named an Outstanding Reviewer across ICLR, ICML, NeurIPS, and CVPR. Broadly, I study overfitting in machine learning. Right now, I work on advancing and controlling AI that surpasses human intelligence:</p>
+            <ol aria-label="Research interests">
+              <li>AI that acts as an independent person</li>
+              <li>When high-quality data runs out</li>
+              <li>How a strong model can teach a weaker one—including us</li>
+            </ol>
+          </div>
         </div>
       </header>
 
@@ -114,5 +192,33 @@
         {{ content }}
       </div>
     </main>
+    <dialog id="desktop-portrait" aria-label="Portrait of Suqin Yuan">
+      <form method="dialog"><button aria-label="Close portrait">×</button></form>
+      <img alt="Suqin Yuan">
+    </dialog>
+    <script>
+      (() => {
+        const portrait = document.querySelector('.bio-photo .portrait');
+        const photo = portrait.querySelector('img');
+        const dialog = document.getElementById('desktop-portrait');
+        const phone = window.matchMedia('(max-width: 40rem)');
+        const mobileHref = portrait.href;
+        const updateLink = () => { portrait.href = phone.matches ? mobileHref : photo.src; };
+        updateLink();
+        phone.addEventListener('change', () => {
+          updateLink();
+          if (phone.matches && dialog.open) dialog.close();
+        });
+        portrait.addEventListener('click', event => {
+          if (phone.matches || !dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          dialog.querySelector('img').src = photo.currentSrc || photo.src;
+          dialog.showModal();
+        });
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        });
+      })();
+    </script>
   </body>
 </html>
