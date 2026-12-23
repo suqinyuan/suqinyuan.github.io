@@ -5,14 +5,12 @@ redirect_from:
   - /about/
   - /about.html
 bio: |-
-  I am a postdoctoral researcher at the [University of Sydney](https://www.sydney.edu.au), where I also did my PhD with [Tongliang Liu](https://tongliang-liu.github.io). I was named an Outstanding Reviewer at ICLR, ICML, NeurIPS, and CVPR.
-
-  I study overfitting in machine learning. My current work focuses on LLM pre- and post-training, particularly:
+  I’m a postdoc at the [University of Sydney](https://www.sydney.edu.au), where I also did my PhD with [Tongliang Liu](https://tongliang-liu.github.io). I’ve been named an Outstanding Reviewer across ICLR, ICML, NeurIPS, and CVPR. Broadly, I study overfitting in machine learning. Right now, I work on advancing and controlling AI that surpasses human intelligence:
 
 research_questions:
-  - AI that acts as a person rather than an assistant
-  - Pretraining when high-quality data runs out
-  - How a strong model can teach a weaker one
+  - AI that acts as an independent person
+  - When high-quality data runs out
+  - How a strong model can teach a weaker one—including us
 
 sections:
   - id: recent-work
