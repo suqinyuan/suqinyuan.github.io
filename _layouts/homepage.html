@@ -35,6 +35,13 @@
       .bio-text .affiliation, .contact-block .office {display:none}
       .contact-block {display:contents}
       .profile-intro {grid-column:1/-1; font-size:1.0625rem}
+      .background {line-height:1.32}
+      .background .cv-group + .cv-group,
+      .background > h2:not(:first-child) {margin-top:1.4rem}
+      .background .cv-list {margin-top:.64rem}
+      .background .cv-entry + .cv-entry {margin-top:.68rem}
+      .background ul {margin-top:.56rem}
+      .background li + li {margin-top:.36rem}
       @media (max-width:40rem) {
         .bio {
           grid-template-columns:min(45%,12rem) minmax(0,1fr);
